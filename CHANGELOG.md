@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.5] - 2026-11-07
+### Changed
+- Built with reveal.js-plugintoolkit 1.2.8, which no longer includes deepmerge. deepmerge has a prototype poisoning advisory.
+
+### Removed
+- `will-change: animation` in the stylesheet. It is not a valid value, so browsers ignored it.
+
 ## [1.4.4] - 2026-10-04
 ### Added
 - Every element Appearance animates says when it is shown: `data-entrance` is `pending`, then `shown` half way in (or at its `data-entrance-at`), then `in`, with the events `entranceshown` and `entrancein`. Other plugins, such as Tablechart, start what is inside the element then. See "Signals for other plugins" in the README.
