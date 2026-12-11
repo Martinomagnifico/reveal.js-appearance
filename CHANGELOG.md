@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.4.6] - 2026-12-11
+### Fixed
+- With `transition: 'none'` (for the deck, or `data-transition` on both slides), Appearance starts. Reveal then sends no `slidetransitionend`, so nothing appeared.
+- An element that auto-animate moves from the slide before is `in` at once. It stayed `pending`, so a chart inside it never started.
+- In the speaker view, no element is `pending` any more. Nothing animates there, so a chart inside an element never started.
+
 ## [1.4.5] - 2026-11-07
 ### Changed
 - Built with reveal.js-plugintoolkit 1.2.8, which no longer includes deepmerge. deepmerge has a prototype poisoning advisory.

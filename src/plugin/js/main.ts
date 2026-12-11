@@ -132,8 +132,8 @@ export class Appearance {
 		for (const element of this.appearances) {
 			fixListItem(element, this.options, this.consts);
 			addBaseClass(element, this.consts);
-			// Pending until it starts coming in, so whatever is inside it knows to wait.
-			if (element instanceof HTMLElement) markPending(element);
+			// Pending until it starts coming in, so whatever is inside it knows to wait. Not in the speaker view, where nothing animates.
+			if (element instanceof HTMLElement && !this.viewport.classList.contains("sv")) markPending(element);
 
 			if (element instanceof HTMLElement && element.dataset.split) {
 				convertToSpans(element, element.dataset.split);
@@ -196,6 +196,14 @@ export class Appearance {
 
 		this.viewport.addEventListener("autoanimate", (event) => {
 			debug.log("Autoanimate event triggered:", event);
+			// An element that auto-animate moves does not animate in, so it is in at once.
+			const toSlide = (event as unknown as RevealSlideEvent).toSlide;
+			const moved = toSlide?.querySelectorAll<HTMLElement>(
+				`.${this.consts.baseclass}[data-auto-animate-target]:not([data-auto-animate-target="unmatched"])`
+			);
+			for (const element of moved ?? []) {
+				if (element.dataset.entrance) announce(element, { duration: 0 });
+			}
 		});
 
 		// Fragment hidden event

@@ -74,6 +74,34 @@ function slideSettled(slide: HTMLElement): Promise<unknown> {
 }
 
 /**
+ * The transition of a slide for one direction, from its `data-transition` or the
+ * deck's `transition`: "slide-in fade-out" is "slide" in and "fade" out.
+ *
+ * @param slide The slide
+ * @param direction "in" or "out"
+ * @param deckTransition The deck's `transition`
+ */
+function transitionOf(slide: HTMLElement | null, direction: "in" | "out", deckTransition: string): string {
+	const value = slide?.dataset.transition ?? deckTransition;
+	const part = value.split(" ").find((word) => word.endsWith(`-${direction}`));
+	return part ? part.slice(0, -direction.length - 1) : value;
+}
+
+/**
+ * True when the slide change has no transition, as with `transition: 'none'`.
+ *
+ * Reveal sends `slidetransitionend` only when the transition of a section ends,
+ * so then it never comes, and the change ends at `slidechanged`.
+ *
+ * @param slides The slides of the change
+ * @param deck The Reveal.js deck
+ */
+function withoutTransition(slides: SlideTransition, deck: RevealApi): boolean {
+	const deckTransition = String(deck.getConfig().transition ?? "slide");
+	return transitionOf(slides.to, "in", deckTransition) === "none" && transitionOf(slides.from, "out", deckTransition) === "none";
+}
+
+/**
  * Remove the 'data-appearance-can-start' attribute from the 'from' slide if the 'hideagain' option is enabled.
  *
  * @param slides The container element for the slides
@@ -161,12 +189,17 @@ export function showHideSlide(
 
 		const appearevent = slideAppearevent(slides.to, options);
 
+		// The end of the slide change: `slidetransitionend`, or `slidechanged` without a transition.
+		const ended =
+			etype === "slidetransitionend" ||
+			(etype === "slidechanged" && !isScroll && withoutTransition(slides, deck));
+
 		if (
 			etype === appearevent ||
-			(etype === "slidetransitionend" && appearevent === "autoanimate")
+			(ended && (appearevent === "slidetransitionend" || appearevent === "autoanimate"))
 		) {
 			const toSlide = slides.to;
-			if (etype === "slidetransitionend") {
+			if (ended) {
 				// Only once the slide is really there (see slideSettled), and only if
 				// it is still the current slide by then.
 				slideSettled(toSlide).then(() => {
@@ -192,7 +225,7 @@ export function showHideSlide(
 			}, options.delay);
 		}
 
-		if (etype === "slidetransitionend") {
+		if (ended) {
 			removeStartAttribute(slides, options);
 			turnOffSlideAppearances(slides, options, consts);
 		}

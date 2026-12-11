@@ -373,6 +373,8 @@ The element carries its progress as `data-entrance`, and sends an event for each
 
 When an element is hidden again, it is `pending` again, so the next visit plays again.
 
+An element that does not animate in says so too. If auto-animate moves an element from the slide before, it is `in` at once. In the speaker view, nothing animates, so no element is `pending`.
+
 To move the `shown` moment of an element, give it `data-entrance-at`, from 0 to 1:
 
 ```html

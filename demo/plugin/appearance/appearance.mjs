@@ -1,7 +1,7 @@
  /*****************************************************************
  *
  * reveal.js-appearance for Reveal.js 
- * Version 1.4.5
+ * Version 1.4.6
  * 
  * @link
  * https://github.com/martinomagnifico/reveal.js-appearance
@@ -279,7 +279,7 @@ var e = Object.defineProperty, t = (t, n) => {
 		t || E(e, `CSS could not be autoloaded here, because the plugin is part of a bundle. Import it once in your own code: import 'reveal.js-${e}/${e}.css'`);
 	}), { status: "advised" };
 };
-async function k(e, t) {
+async function re(e, t) {
 	if ("getEnvironmentInfo" in e && t) {
 		let n = e, r = n.userConfig, i = "cssautoload" in r && r.cssautoload !== "auto" ? t.cssautoload : void 0;
 		return O(n.pluginId, {
@@ -294,102 +294,102 @@ async function k(e, t) {
 		debug: a
 	});
 }
-var A = /* @__PURE__ */ t({
-	SectionType: () => j,
-	getSectionType: () => ae,
-	getStack: () => ie,
-	isHorizontal: () => re,
-	isSection: () => M,
-	isStack: () => N,
-	isVertical: () => P
-}), j = /* @__PURE__ */ function(e) {
+var k = /* @__PURE__ */ t({
+	SectionType: () => A,
+	getSectionType: () => oe,
+	getStack: () => ae,
+	isHorizontal: () => ie,
+	isSection: () => j,
+	isStack: () => M,
+	isVertical: () => N
+}), A = /* @__PURE__ */ function(e) {
 	return e.HORIZONTAL = "horizontal", e.STACK = "stack", e.VERTICAL = "vertical", e.INVALID = "invalid", e;
-}({}), M = (e) => e instanceof HTMLElement && e.tagName === "SECTION", N = (e) => M(e) ? Array.from(e.children).some((e) => e instanceof HTMLElement && e.tagName === "SECTION") : !1, P = (e) => M(e) ? e.parentElement instanceof HTMLElement && e.parentElement.tagName === "SECTION" : !1, re = (e) => M(e) && !P(e) && !N(e), ie = (e) => {
-	if (!M(e)) return null;
-	if (P(e)) {
+}({}), j = (e) => e instanceof HTMLElement && e.tagName === "SECTION", M = (e) => j(e) ? Array.from(e.children).some((e) => e instanceof HTMLElement && e.tagName === "SECTION") : !1, N = (e) => j(e) ? e.parentElement instanceof HTMLElement && e.parentElement.tagName === "SECTION" : !1, ie = (e) => j(e) && !N(e) && !M(e), ae = (e) => {
+	if (!j(e)) return null;
+	if (N(e)) {
 		let t = e.parentElement;
-		if (t instanceof HTMLElement && N(t)) return t;
+		if (t instanceof HTMLElement && M(t)) return t;
 	}
 	return null;
-}, ae = (e) => M(e) ? P(e) ? "vertical" : N(e) ? "stack" : "horizontal" : "invalid", oe = /* @__PURE__ */ t({
-	copyDataAttributes: () => se,
-	createNode: () => F
-}), se = (e, t, n) => {
+}, oe = (e) => j(e) ? N(e) ? "vertical" : M(e) ? "stack" : "horizontal" : "invalid", se = /* @__PURE__ */ t({
+	copyDataAttributes: () => ce,
+	createNode: () => le
+}), ce = (e, t, n) => {
 	for (let r of Array.from(e.attributes)) r.nodeName.startsWith("data") && (!n || r.nodeName !== n) && t.setAttribute(r.nodeName, r.nodeValue || "");
-}, F = (e) => document.createRange().createContextualFragment(e).firstElementChild, I = /* @__PURE__ */ t({
-	ENTRANCE_ATTRIBUTE: () => z,
-	IN_EVENT: () => R,
-	SHOWN_EVENT: () => L,
-	announce: () => ce,
-	markPending: () => K,
-	pendingAround: () => q,
-	reset: () => le,
-	stateOf: () => U,
-	whenShown: () => ue
-}), L = "entranceshown", R = "entrancein", z = "data-entrance", B = {
+}, le = (e) => document.createRange().createContextualFragment(e).firstElementChild, P = /* @__PURE__ */ t({
+	ENTRANCE_ATTRIBUTE: () => L,
+	IN_EVENT: () => I,
+	SHOWN_EVENT: () => F,
+	announce: () => ue,
+	markPending: () => W,
+	pendingAround: () => G,
+	reset: () => de,
+	stateOf: () => V,
+	whenShown: () => fe
+}), F = "entranceshown", I = "entrancein", L = "data-entrance", R = {
 	pending: 0,
 	shown: 1,
 	in: 2
-}, V = Symbol.for("reveal.js-plugintoolkit.entranceTimers"), H = () => typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function U(e) {
-	let t = e.getAttribute(z);
+}, z = Symbol.for("reveal.js-plugintoolkit.entranceTimers"), B = () => typeof window.matchMedia == "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function V(e) {
+	let t = e.getAttribute(L);
 	return t === "pending" || t === "shown" || t === "in" ? t : null;
 }
-function W(e, t) {
-	if (e.setAttribute(z, t), t === "pending") return;
+function H(e, t) {
+	if (e.setAttribute(L, t), t === "pending") return;
 	let n = {
 		element: e,
 		state: t
 	};
-	e.dispatchEvent(new CustomEvent(t === "shown" ? L : R, {
+	e.dispatchEvent(new CustomEvent(t === "shown" ? F : I, {
 		bubbles: !0,
 		detail: n
 	}));
 }
-function G(e) {
-	for (let t of e[V] ?? []) window.clearTimeout(t);
-	delete e[V];
+function U(e) {
+	for (let t of e[z] ?? []) window.clearTimeout(t);
+	delete e[z];
 }
-function K(e) {
-	G(e), W(e, "pending");
+function W(e) {
+	U(e), H(e, "pending");
 }
-function ce(e, t) {
-	G(e);
+function ue(e, t) {
+	U(e);
 	let n = Math.max(0, t.delay ?? 0), r = Math.max(0, t.duration), i = Number.parseFloat(e.dataset.entranceAt ?? ""), a = Number.isFinite(i) ? Math.min(1, Math.max(0, i)) : .5;
-	W(e, "pending"), e[V] = [window.setTimeout(() => W(e, "shown"), n + r * a), window.setTimeout(() => {
-		U(e) === "pending" && W(e, "shown"), W(e, "in"), delete e[V];
+	H(e, "pending"), e[z] = [window.setTimeout(() => H(e, "shown"), n + r * a), window.setTimeout(() => {
+		V(e) === "pending" && H(e, "shown"), H(e, "in"), delete e[z];
 	}, n + r)];
 }
-function le(e) {
-	K(e);
+function de(e) {
+	W(e);
 }
-function q(e, t = "shown") {
+function G(e, t = "shown") {
 	let n = [];
 	for (let r = e; r && r.tagName !== "SECTION"; r = r.parentElement) {
-		let e = U(r);
-		e && B[e] < B[t] && n.push(r);
+		let e = V(r);
+		e && R[e] < R[t] && n.push(r);
 	}
 	return n;
 }
-function ue(e, t = "shown", n) {
+function fe(e, t = "shown", n) {
 	if (n?.aborted) return Promise.resolve(!1);
-	if (H()) return Promise.resolve(!0);
-	let r = q(e, t);
+	if (B()) return Promise.resolve(!0);
+	let r = G(e, t);
 	return r.length ? new Promise((i) => {
 		let a = () => {
-			q(e, t).length || (s(), i(!0));
+			G(e, t).length || (s(), i(!0));
 		}, o = () => {
 			s(), i(!1);
 		}, s = () => {
-			for (let e of r) e.removeEventListener(L, a), e.removeEventListener(R, a);
+			for (let e of r) e.removeEventListener(F, a), e.removeEventListener(I, a);
 			n?.removeEventListener("abort", o);
 		};
-		for (let e of r) e.addEventListener(L, a), e.addEventListener(R, a);
+		for (let e of r) e.addEventListener(F, a), e.addEventListener(I, a);
 		n?.addEventListener("abort", o);
 	}) : Promise.resolve(!0);
 }
 // src/plugin/js/config.ts
-var de = {
+var pe = {
 	baseclass: "animate__animated",
 	hideagain: !0,
 	delay: 300,
@@ -404,7 +404,7 @@ var de = {
 	compatibilitybaseclass: "animated"
 };
 // src/plugin/js/consts.ts
-function fe(e, t, n) {
+function me(e, t, n) {
 	let r = {
 		baseclass: e,
 		compatibilitybaseclass: t,
@@ -428,27 +428,27 @@ function fe(e, t, n) {
 	return r.speedClasses = [...r.speedClasses, ...r.speedClasses.map((e) => `animate__${e}`)], n && (r.animatecss = ".backInDown, .backInLeft, .backInRight, .backInUp, .bounceIn, .bounceInDown, .bounceInLeft, .bounceInRight, .bounceInUp, .fadeIn, .fadeInDown, .fadeInDownBig, .fadeInLeft, .fadeInLeftBig, .fadeInRight, .fadeInRightBig, .fadeInUp, .fadeInUpBig, .fadeInTopLeft, .fadeInTopRight, .fadeInBottomLeft, .fadeInBottomRight, .flipInX, .flipInY, .lightSpeedInRight, .lightSpeedInLeft, .rotateIn, .rotateInDownLeft, .rotateInDownRight, .rotateInUpLeft, .rotateInUpRight, .jackInTheBox, .rollIn, .zoomIn, .zoomInDown, .zoomInLeft, .zoomInRight, .zoomInUp, .slideInDown, .slideInLeft, .slideInRight, .slideInUp, .skidLeft, .skidLeftBig, .skidRight, .skidRightBig, .shrinkIn, .shrinkInBlur", r.baseclass = t), r;
 }
 // src/plugin/js/functions/parse-auto-elements.ts
-var pe = (e) => {
+var he = (e) => {
 	let t = document.createElement("textarea");
 	return t.innerHTML = e, t.value;
-}, J = (e, t = !1) => {
+}, K = (e, t = !1) => {
 	if (!e) return null;
 	if (typeof e == "object" && e && !Array.isArray(e)) return e;
 	if (typeof e == "boolean") return null;
 	if (typeof e == "string") try {
-		let r = t ? pe(e) : e;
+		let r = t ? he(e) : e;
 		return JSON.parse(n.toJSONString(r));
 	} catch (t) {
 		return w.log(`Error parsing autoelements: ${t} (${e})`), null;
 	}
 	return null;
-}, me = (e) => typeof e == "object" && !!e, he = (e, t, r) => {
+}, ge = (e) => typeof e == "object" && !!e, _e = (e, t, r) => {
 	let i = null, a = null;
-	if (t.autoappear && t.autoelements && (a = J(t.autoelements, !1)), e instanceof HTMLElement && e.hasAttribute("data-autoappear")) {
+	if (t.autoappear && t.autoelements && (a = K(t.autoelements, !1)), e instanceof HTMLElement && e.hasAttribute("data-autoappear")) {
 		let t = e.dataset.autoappear;
 		if (t === "auto" || t === "" || t === "true") i = a;
 		else {
-			let e = J(t || "", !0);
+			let e = K(t || "", !0);
 			i = a && e ? {
 				...a,
 				...e
@@ -471,7 +471,7 @@ var pe = (e) => {
 				let c = [], l = null, u = !1, d = null, f = null;
 				if (Array.isArray(i)) c = String(i[0]).split(/[ ,]+/), l = i[1] === void 0 ? null : String(i[1]);
 				else if (typeof i == "string") c = i.split(/[ ,]+/);
-				else if (me(i)) {
+				else if (ge(i)) {
 					if (i.class || i.animation) {
 						let e = i.animation || i.class;
 						c = String(e).split(/[ ,]+/);
@@ -486,11 +486,11 @@ var pe = (e) => {
 	}
 };
 // src/plugin/js/functions/add-base-class.ts
-function ge(e, t) {
+function ve(e, t) {
 	e.classList.contains(t.baseclass) || e.classList.add(t.baseclass), e.classList.contains(t.fragmentClass) && e.classList.add("custom");
 }
 // src/plugin/js/functions/add-delay.ts
-function _e(e, t) {
+function ye(e, t) {
 	let n = 0;
 	e.forEach((e, r) => {
 		if (!(e instanceof HTMLElement && e.style.animationDelay) && (r === 0 && e instanceof HTMLElement && e.dataset.delay || r !== 0)) {
@@ -504,7 +504,7 @@ function _e(e, t) {
 	});
 }
 // src/plugin/js/functions/convert-to-spans.ts
-function ve(e, t) {
+function be(e, t) {
 	let n = !1, r = " ";
 	if (e.textContent?.trim() && (t === "words" ? n = e.textContent.trim().split(/\s+/) || [] : t === "letters" && (n = e.textContent.trim().split("") || [], r = ""), n && n.length > 0)) {
 		let t = Array.from(e.classList).filter((e) => e.startsWith("animate__")), i = n.map((n, r) => {
@@ -519,51 +519,59 @@ function ve(e, t) {
 	}
 }
 // src/plugin/js/functions/fix-list-item.ts
-function Y(e, t) {
+function q(e, t) {
 	let n = e.parentNode;
 	if (n) {
 		for (let t of Array.from(n.children)) if (t !== e && t.dataset.appearParent) return;
-		n instanceof Element && (n.classList.value = e.classList.value, oe.copyDataAttributes(e, n, "data-appear-parent"), n.innerHTML = e.innerHTML, t && n.classList.add(t));
+		n instanceof Element && (n.classList.value = e.classList.value, se.copyDataAttributes(e, n, "data-appear-parent"), n.innerHTML = e.innerHTML, t && n.classList.add(t));
 	}
 }
-function ye(e, t, n) {
+function xe(e, t, n) {
 	let r = n.baseclass;
-	e.hasAttribute("data-appear-parent") && Y(e, r), t.appearparents && e.parentNode && e.parentNode instanceof Element && e.tagName === "SPAN" && e.parentNode.tagName === "LI" && e.outerHTML.length === e.parentNode.innerHTML.length && Y(e);
+	e.hasAttribute("data-appear-parent") && q(e, r), t.appearparents && e.parentNode && e.parentNode instanceof Element && e.tagName === "SPAN" && e.parentNode.tagName === "LI" && e.outerHTML.length === e.parentNode.innerHTML.length && q(e);
 }
 // src/plugin/js/functions/get-appearance-arrays.ts
-var be = (e, t, n) => Array.from(n.querySelectorAll(`.${e}`)).filter((e) => !e.closest(`.${t}`)), xe = (e, t, n) => Array.from(n.querySelectorAll(`.${e}`)).filter((e) => e.closest(`.${t}`) === n), Se = (e, t, n) => {
+var Se = (e, t, n) => Array.from(n.querySelectorAll(`.${e}`)).filter((e) => !e.closest(`.${t}`)), Ce = (e, t, n) => Array.from(n.querySelectorAll(`.${e}`)).filter((e) => e.closest(`.${t}`) === n), we = (e, t, n) => {
 	if (!t) return !1;
-	let r = [be(t, n, e), ...Array.from(e.querySelectorAll(`.${n}`)).map((e) => xe(t, n, e))];
+	let r = [Se(t, n, e), ...Array.from(e.querySelectorAll(`.${n}`)).map((e) => Ce(t, n, e))];
 	return r.some((e) => e.length > 0) ? r : !1;
-}, { reset: Ce } = I;
-function we(e) {
+}, { reset: Te } = P;
+function Ee(e) {
 	return {
 		from: e.fromSlide || e.previousSlide || null,
 		to: e.toSlide || e.currentSlide || null
 	};
 }
-function Te(e, t) {
+function De(e, t) {
 	e.dataset.appearevent && e.dataset.appearevent === "auto" && (e.dataset.appearevent = "autoanimate");
 	let n = t.appearevent;
 	return n === "auto" && (n = "autoanimate"), e.dataset.appearevent || n;
 }
-function X(e) {
+function J(e) {
 	let t = [e, e.parentElement?.matches("section.stack") ? e.parentElement : null].flatMap((e) => e ? e.getAnimations() : []).filter((e) => e.playState === "running");
 	return Promise.all(t.map((e) => e.finished.catch(() => void 0)));
 }
-function Z(e, t) {
+function Y(e, t, n) {
+	let r = e?.dataset.transition ?? n, i = r.split(" ").find((e) => e.endsWith(`-${t}`));
+	return i ? i.slice(0, -t.length - 1) : r;
+}
+function Oe(e, t) {
+	let n = String(t.getConfig().transition ?? "slide");
+	return Y(e.to, "in", n) === "none" && Y(e.from, "out", n) === "none";
+}
+function X(e, t) {
 	t.hideagain && e.from?.dataset.appearanceCanStart && e.from.removeAttribute("data-appearance-can-start");
 }
-function Q(e, t, n) {
+function Z(e, t, n) {
 	if (t.hideagain && e?.from) {
 		let t = e.from.querySelectorAll(n.animatecss);
-		if (t) for (let e of t) e.classList.remove("animationended"), e instanceof HTMLElement && e.dataset.entrance && Ce(e);
+		if (t) for (let e of t) e.classList.remove("animationended"), e instanceof HTMLElement && e.dataset.entrance && Te(e);
 		let r = e.from.querySelectorAll(".fragment.visible");
 		if (r) for (let e of r) e.classList.remove("animationended");
 	}
 }
-function Ee(e, t, n, r, i) {
-	let a = r.getViewportElement().classList.contains("reveal-scroll"), o = e.type, s = we(e);
+function ke(e, t, n, r, i) {
+	let a = r.getViewportElement().classList.contains("reveal-scroll"), o = e.type, s = Ee(e);
 	if (s.to) {
 		if (o === "ready") {
 			let e = s.to.dataset.initdelay ? parseInt(s.to.dataset.initdelay, 10) : t.initdelay || 0;
@@ -571,22 +579,22 @@ function Ee(e, t, n, r, i) {
 				s.to && (s.to.dataset.appearanceCanStart = "true"), i.value = !1;
 			}, e) : (s.to.dataset.appearanceCanStart = "true", i.value = !1);
 		}
-		let c = Te(s.to, t);
-		if (o === c || o === "slidetransitionend" && c === "autoanimate") {
+		let c = De(s.to, t), l = o === "slidetransitionend" || o === "slidechanged" && !a && Oe(s, r);
+		if (o === c || l && (c === "slidetransitionend" || c === "autoanimate")) {
 			let e = s.to;
-			o === "slidetransitionend" ? X(e).then(() => {
+			l ? J(e).then(() => {
 				r.getCurrentSlide() === e && (e.dataset.appearanceCanStart = "true");
 			}) : e.dataset.appearanceCanStart = "true";
 		}
-		a && o === "slidechanged" && (Z(s, t), Q(s, t, n), setTimeout(() => {
+		a && o === "slidechanged" && (X(s, t), Z(s, t, n), setTimeout(() => {
 			s.to && (s.to.dataset.appearanceCanStart = "true");
-		}, t.delay)), o === "slidetransitionend" && (Z(s, t), Q(s, t, n)), o === "slidechanged" && document.body.dataset.exitoverview ? (Z(s, t), s.to.dataset.appearanceCanStart = "true") : o === "overviewhidden" && (document.body.dataset.exitoverview = "true", setTimeout(() => {
+		}, t.delay)), l && (X(s, t), Z(s, t, n)), o === "slidechanged" && document.body.dataset.exitoverview ? (X(s, t), s.to.dataset.appearanceCanStart = "true") : o === "overviewhidden" && (document.body.dataset.exitoverview = "true", setTimeout(() => {
 			document.body.removeAttribute("data-exitoverview");
-		}, 500), e.currentSlide && (Z(s, t), s.to.dataset.appearanceCanStart = "true"));
+		}, 500), e.currentSlide && (X(s, t), s.to.dataset.appearanceCanStart = "true"));
 	}
 }
 // src/plugin/js/main.ts
-var { announce: De, markPending: Oe, reset: ke } = I, Ae = (e) => e.endsWith("ms") ? Number.parseFloat(e) : Number.parseFloat(e) * 1e3 || 0, je = class e {
+var { announce: Q, markPending: Ae, reset: je } = P, Me = (e) => e.endsWith("ms") ? Number.parseFloat(e) : Number.parseFloat(e) * 1e3 || 0, Ne = class e {
 	deck;
 	viewport;
 	slides;
@@ -597,37 +605,39 @@ var { announce: De, markPending: Oe, reset: ke } = I, Ae = (e) => e.endsWith("ms
 	appearances;
 	isInitialLoad;
 	constructor(e, t) {
-		this.deck = e, this.options = t, this.isInitialLoad = !0, this.viewport = e.getViewportElement(), this.slides = e.getSlidesElement(), this.consts = fe(t.baseclass, t.compatibilitybaseclass, t.compatibility), this.sections = this.slides.querySelectorAll("section"), this.regularSections = Array.from(this.sections).filter((e) => !A.isStack(e)), this.appearances = [], /receiver/i.test(window.location.search) && this.viewport.classList.add("sv");
+		this.deck = e, this.options = t, this.isInitialLoad = !0, this.viewport = e.getViewportElement(), this.slides = e.getSlidesElement(), this.consts = me(t.baseclass, t.compatibilitybaseclass, t.compatibility), this.sections = this.slides.querySelectorAll("section"), this.regularSections = Array.from(this.sections).filter((e) => !k.isStack(e)), this.appearances = [], /receiver/i.test(window.location.search) && this.viewport.classList.add("sv");
 	}
 	async prepareElements() {
 		this.appearances = Array.from(this.slides.querySelectorAll(this.consts.animatecss));
-		for (let e of this.regularSections) he(e, this.options, this.appearances);
-		for (let e of this.appearances) ye(e, this.options, this.consts), ge(e, this.consts), e instanceof HTMLElement && Oe(e), e instanceof HTMLElement && e.dataset.split && ve(e, e.dataset.split);
+		for (let e of this.regularSections) _e(e, this.options, this.appearances);
+		for (let e of this.appearances) xe(e, this.options, this.consts), ve(e, this.consts), e instanceof HTMLElement && !this.viewport.classList.contains("sv") && Ae(e), e instanceof HTMLElement && e.dataset.split && be(e, e.dataset.split);
 		for (let e of this.regularSections) {
-			let t = Se(e, this.consts.baseclass, this.consts.fragmentClass);
-			if (t) for (let e of t) _e(e, this.options);
+			let t = we(e, this.consts.baseclass, this.consts.fragmentClass);
+			if (t) for (let e of t) ye(e, this.options);
 		}
 	}
 	setupEventListeners() {
 		w.log("Options:", this.options), w.log("Setting up event listeners");
 		let e = { value: this.isInitialLoad };
 		for (let t of this.consts.eventnames) w.log(`Adding listener for ${t} event`), this.deck.on(t, (t) => {
-			Ee(t, this.options, this.consts, this.deck, e), this.isInitialLoad = e.value;
+			ke(t, this.options, this.consts, this.deck, e), this.isInitialLoad = e.value;
 		});
 		this.viewport.addEventListener("animationstart", (e) => {
 			let t = e.target;
-			t instanceof HTMLElement && t.classList.contains(this.consts.baseclass) && De(t, { duration: Ae(getComputedStyle(t).animationDuration) });
+			t instanceof HTMLElement && t.classList.contains(this.consts.baseclass) && Q(t, { duration: Me(getComputedStyle(t).animationDuration) });
 		}), this.viewport.addEventListener("animationend", (e) => {
 			e.target.classList.add("animationended");
 		}), this.viewport.addEventListener("autoanimate", (e) => {
 			w.log("Autoanimate event triggered:", e);
+			let t = e.toSlide?.querySelectorAll(`.${this.consts.baseclass}[data-auto-animate-target]:not([data-auto-animate-target="unmatched"])`);
+			for (let e of t ?? []) e.dataset.entrance && Q(e, { duration: 0 });
 		}), this.viewport.addEventListener("fragmenthidden", (e) => {
 			let t = e;
 			if (t.fragment) {
 				t.fragment.classList.remove("animationended");
 				let e = t.fragment.querySelectorAll(".animationended");
 				for (let t of e) t.classList.remove("animationended");
-				for (let e of [t.fragment, ...t.fragment.querySelectorAll(this.consts.animatecss)]) e.dataset.entrance && ke(e);
+				for (let e of [t.fragment, ...t.fragment.querySelectorAll(this.consts.animatecss)]) e.dataset.entrance && je(e);
 			}
 		});
 	}
@@ -635,7 +645,7 @@ var { announce: De, markPending: Oe, reset: ke } = I, Ae = (e) => e.endsWith("ms
 		let r = new e(t, n);
 		return await r.prepareElements(), r.setupEventListeners(), r;
 	}
-}, $ = "appearance", Me = async (e, t, n) => {
-	w && n.debug && w.initialize(!0, $), await k(e, n), await je.create(t, n);
-}, Ne = () => new _($, Me, de).createInterface();
-export { Ne as default };
+}, $ = "appearance", Pe = async (e, t, n) => {
+	w && n.debug && w.initialize(!0, $), await re(e, n), await Ne.create(t, n);
+}, Fe = () => new _($, Pe, pe).createInterface();
+export { Fe as default };
